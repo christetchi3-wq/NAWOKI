@@ -1,4 +1,3 @@
-
 /* =====================================
    1. REGLAGES GENERAUX
 ===================================== */
@@ -16,6 +15,20 @@ body {
     min-height: 100vh;
 }
 
+/* Les champs et boutons n'héritent pas de la police par défaut */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(58, 134, 255, 0.5);
+    outline-offset: 2px;
+}
+
 .dashboard-container {
     display: flex;
     min-height: 100vh;
@@ -24,7 +37,6 @@ body {
 .main-content {
     flex: 1;
     min-width: 0;
-    width: calc(100% - 260px);
 }
 
 
@@ -34,7 +46,12 @@ body {
 
 .sidebar {
     width: 260px;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    overflow-y: auto;
     background: #14254A;
     color: #FFFFFF;
     padding: 25px 20px;
@@ -145,6 +162,7 @@ body {
 .profile-avatar {
     width: 42px;
     height: 42px;
+    flex-shrink: 0;
     background: #3A86FF;
     color: #FFFFFF;
     border-radius: 50%;
@@ -330,6 +348,7 @@ body {
 
 .course-info {
     padding: 20px;
+    overflow-wrap: anywhere; /* évite qu'un long titre ou nom de PDF déborde */
 }
 
 .course-info h3 {
@@ -447,119 +466,8 @@ body {
 
 
 /* =====================================
-   11. RESPONSIVE TABLETTES
-===================================== */
-
-@media screen and (max-width: 1100px) {
-
-    .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .courses-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-}
-
-
-/* =====================================
-   12. RESPONSIVE MOBILES
-===================================== */
-
-@media screen and (max-width: 768px) {
-
-    .dashboard-container {
-        display: block;
-    }
-
-    .sidebar {
-        position: fixed;
-        top: 0;
-        left: -270px;
-        width: 260px;
-        height: 100vh;
-        min-height: 100vh;
-        z-index: 1000;
-        transition: left 0.3s ease;
-    }
-
-    .sidebar.show {
-        left: 0;
-    }
-
-    .main-content {
-        width: 100%;
-    }
-
-    .menu-toggle {
-        display: block;
-        margin: 15px 20px 0;
-    }
-
-    .topbar {
-        padding: 20px;
-        flex-wrap: wrap;
-    }
-
-    .topbar h1 {
-        font-size: 21px;
-    }
-
-    .dashboard-content {
-        padding: 22px 18px;
-    }
-
-    .courses-toolbar {
-        grid-template-columns: 1fr;
-    }
-
-    .courses-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    #addCourseBtn {
-        width: 100%;
-    }
-
-}
-
-
-/* =====================================
-   13. PETITS ECRANS
-===================================== */
-
-@media screen and (max-width: 480px) {
-
-    .stats-container {
-        grid-template-columns: 1fr;
-    }
-
-    .courses-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .topbar {
-        align-items: flex-start;
-    }
-
-    .teacher-profile {
-        font-size: 12px;
-    }
-
-    .stat-card {
-        padding: 20px;
-    }
-
-    .welcome-section h2 {
-        font-size: 19px;
-    }
-
-}
-
-/* =====================================
-   14. PANNEAU LATERAL AJOUT DE COURS
+   11. PANNEAU LATERAL AJOUT DE COURS
+   (placé avant les media queries pour qu'elles puissent le surcharger)
 ===================================== */
 
 .panel-overlay {
@@ -569,7 +477,7 @@ body {
     z-index: 1100;
     opacity: 0;
     visibility: hidden;
-    transition: 0.3s ease;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .panel-overlay.active {
@@ -580,20 +488,24 @@ body {
 .course-panel {
     position: fixed;
     top: 0;
-    right: -500px;
+    right: 0;
     width: 450px;
     max-width: 100%;
     height: 100vh;
+    height: 100dvh;
     background: #FFFFFF;
     z-index: 1101;
     padding: 30px;
     overflow-y: auto;
     box-shadow: -5px 0 25px rgba(20, 37, 74, 0.12);
-    transition: right 0.35s ease;
+    transform: translateX(100%);
+    visibility: hidden; /* le panneau fermé n'est plus accessible au clavier */
+    transition: transform 0.35s ease, visibility 0.35s ease;
 }
 
 .course-panel.active {
-    right: 0;
+    transform: translateX(0);
+    visibility: visible;
 }
 
 .panel-header {
@@ -621,6 +533,7 @@ body {
     color: #14254A;
     width: 35px;
     height: 35px;
+    flex-shrink: 0;
     border-radius: 8px;
     font-size: 17px;
     cursor: pointer;
@@ -653,7 +566,6 @@ body {
     background: #FFFFFF;
     color: #14254A;
     font-size: 14px;
-    font-family: Arial, sans-serif;
     outline: none;
     transition: 0.3s ease;
 }
@@ -667,6 +579,7 @@ body {
 
 #courseForm textarea {
     resize: vertical;
+    min-height: 90px;
 }
 
 .panel-actions {
@@ -705,10 +618,140 @@ body {
 
 
 /* =====================================
-   15. RESPONSIVE PANNEAU
+   12. IMPORTATION DU PDF
+   Le préfixe #courseForm est nécessaire : sans lui, la règle
+   "#courseForm input" (plus spécifique) écrasait ce style.
+===================================== */
+
+.pdf-upload-container {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#courseForm .pdf-upload-container input[type="file"] {
+    padding: 15px;
+    border: 2px dashed #3A86FF;
+    border-radius: 12px;
+    background: #F4F7FF;
+    cursor: pointer;
+}
+
+#courseForm .pdf-upload-container input[type="file"]:hover {
+    background: #EAF1FF;
+    border-color: #2457E6;
+}
+
+#pdfFileName {
+    font-size: 13px;
+    color: #7585A3;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   13. RESPONSIVE TABLETTES
+===================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================
+   14. RESPONSIVE MOBILES
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    .dashboard-container {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.3s ease, visibility 0.3s ease;
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+        visibility: visible;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .menu-toggle {
+        display: block;
+        margin: 15px 20px 0;
+    }
+
+    .topbar {
+        padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .dashboard-content {
+        padding: 22px 18px;
+    }
+
+    .courses-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .courses-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #addCourseBtn {
+        width: 100%;
+    }
+
+}
+
+
+/* =====================================
+   15. PETITS ECRANS
 ===================================== */
 
 @media screen and (max-width: 480px) {
+
+    .stats-container,
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .teacher-profile {
+        font-size: 12px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .welcome-section h2 {
+        font-size: 19px;
+    }
 
     .course-panel {
         width: 100%;
@@ -721,6 +764,19 @@ body {
 
     .panel-actions {
         flex-direction: column;
+    }
+
+}
+
+
+/* =====================================
+   16. ACCESSIBILITE
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
     }
 
 }

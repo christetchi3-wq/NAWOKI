@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const menuToggle = document.getElementById("menuToggle");
     const sidebar = document.getElementById("sidebar");
+    const sidebarCloseBtn = document.querySelector(".sidebar-header button");
 
     // Panneau
     const coursePanel = document.getElementById("coursePanel");
@@ -36,12 +37,33 @@ document.addEventListener("DOMContentLoaded", function () {
     const courseDescription = document.getElementById("courseDescription");
     const courseStatus = document.getElementById("courseStatus");
 
+    // Gestion PDF
+    const coursePDF = document.getElementById("coursePDF");
+    const pdfFileName = document.getElementById("pdfFileName");
+
+    // Vérification : un id manquant dans le HTML est signalé clairement
+    const required = {
+        coursesGrid, emptyCourses, addCourseBtn, courseSearch, subjectFilter,
+        levelFilter, totalCourses, publishedCourses, draftCourses, totalLevels,
+        coursePanel, panelOverlay, closePanelBtn, cancelCourseBtn, courseForm,
+        courseName, courseSubject, courseLevel, courseChapter, courseLesson,
+        courseDescription, courseStatus, coursePDF, pdfFileName
+    };
+
+    const missing = Object.keys(required).filter(key => !required[key]);
+
+    if (missing.length > 0) {
+        console.error("Éléments HTML introuvables (vérifie les id) :", missing.join(", "));
+        return;
+    }
+
 
     // =====================================
     // 2. CONFIGURATION
     // =====================================
 
     const STORAGE_KEY = "edusiraCourses";
+    const NO_FILE_TEXT = "Aucun fichier sélectionné.";
 
     const allowedSubjects = [
         "Mathématiques",
@@ -53,6 +75,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const allowedLevels = [
         "CP1", "CP2", "CE1", "CE2", "CM1", "CM2"
     ];
+
+    const allowedStatuses = ["published", "draft"];
 
     const subjectIcons = {
         "Mathématiques": "📐",
@@ -66,13 +90,51 @@ document.addEventListener("DOMContentLoaded", function () {
     // 3. MENU MOBILE
     // =====================================
 
+    function setSidebar(open) {
+
+        sidebar.classList.toggle("show", open);
+
+        if (menuToggle) {
+            menuToggle.setAttribute("aria-expanded", String(open));
+        }
+
+    }
+
     if (menuToggle && sidebar) {
 
-        menuToggle.addEventListener("click", function () {
+        menuToggle.setAttribute("aria-expanded", "false");
 
-            const isOpen = sidebar.classList.toggle("show");
+        menuToggle.addEventListener("click", function (event) {
 
-            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            event.stopPropagation();
+
+            setSidebar(!sidebar.classList.contains("show"));
+
+        });
+
+        // Bouton de fermeture dans la barre latérale
+        if (sidebarCloseBtn) {
+            sidebarCloseBtn.addEventListener("click", function () {
+                setSidebar(false);
+            });
+        }
+
+        // Clic en dehors de la barre latérale
+        document.addEventListener("click", function (event) {
+
+            if (
+                sidebar.classList.contains("show") &&
+                !sidebar.contains(event.target)
+            ) {
+                setSidebar(false);
+            }
+
+        });
+
+        // Retour en affichage ordinateur
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth > 900) setSidebar(false);
 
         });
 
@@ -103,6 +165,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         courseForm.reset();
 
+        pdfFileName.textContent = NO_FILE_TEXT;
+
     }
 
     addCourseBtn.addEventListener("click", openPanel);
@@ -115,15 +179,59 @@ document.addEventListener("DOMContentLoaded", function () {
 
     document.addEventListener("keydown", function (event) {
 
-        if (event.key === "Escape" && coursePanel.classList.contains("active")) {
-            closePanel();
-        }
+        if (event.key !== "Escape") return;
+
+        if (coursePanel.classList.contains("active")) closePanel();
+
+        if (sidebar) setSidebar(false);
 
     });
 
 
     // =====================================
-    // 5. CHARGEMENT DES COURS
+    // 5. GESTION DU FICHIER PDF
+    // =====================================
+
+    function isPDFFile(file) {
+
+        return (
+            file.type === "application/pdf" ||
+            file.name.toLowerCase().endsWith(".pdf")
+        );
+
+    }
+
+    coursePDF.addEventListener("change", function () {
+
+        const file = coursePDF.files[0];
+
+        if (!file) {
+
+            pdfFileName.textContent = NO_FILE_TEXT;
+
+            return;
+
+        }
+
+        if (!isPDFFile(file)) {
+
+            alert("Veuillez sélectionner un fichier PDF valide.");
+
+            coursePDF.value = "";
+
+            pdfFileName.textContent = NO_FILE_TEXT;
+
+            return;
+
+        }
+
+        pdfFileName.textContent = "📄 " + file.name;
+
+    });
+
+
+    // =====================================
+    // 6. CHARGEMENT DES COURS
     // =====================================
 
     function loadCourses() {
@@ -146,7 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 typeof course.title === "string" &&
                 allowedSubjects.includes(course.subject) &&
                 allowedLevels.includes(course.level) &&
-                ["published", "draft"].includes(course.status)
+                allowedStatuses.includes(course.status)
 
             );
 
@@ -164,17 +272,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 6. SAUVEGARDE
+    // 7. SAUVEGARDE
     // =====================================
 
     function saveCourses() {
 
         try {
 
-            localStorage.setItem(
-                STORAGE_KEY,
-                JSON.stringify(courses)
-            );
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(courses));
 
             return true;
 
@@ -192,7 +297,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 7. STATISTIQUES
+    // 8. STATISTIQUES
     // =====================================
 
     function updateStats() {
@@ -212,7 +317,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 8. CREATION DES ELEMENTS
+    // 9. CREATION DES ELEMENTS
     // =====================================
 
     function createElement(tag, className, text) {
@@ -229,7 +334,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 9. CREATION DES CARTES
+    // 10. CREATION DES CARTES
     // =====================================
 
     function createCourseCard(course) {
@@ -244,27 +349,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const info = createElement("div", "course-info");
 
-        const title = createElement("h3", "", course.title);
+        const parts = [
+            createElement("h3", "", course.title),
+            createElement("p", "", course.subject),
+            createElement("p", "", "Chapitre : " + (course.chapter || "Non renseigné")),
+            createElement("p", "", "Leçon : " + (course.lesson || "Non renseignée"))
+        ];
 
-        const subject = createElement("p", "", course.subject);
+        if (course.description) {
+            parts.push(createElement("p", "", course.description));
+        }
 
-        const chapter = createElement(
-            "p",
-            "",
-            "Chapitre : " + (course.chapter || "Non renseigné")
-        );
+        if (course.pdfName) {
+            parts.push(createElement("p", "", "📄 " + course.pdfName));
+        }
 
-        const lesson = createElement(
-            "p",
-            "",
-            "Leçon : " + (course.lesson || "Non renseignée")
-        );
-
-        const level = createElement(
-            "span",
-            "course-level",
-            course.level
-        );
+        // Niveau et statut
+        const level = createElement("span", "course-level", course.level);
 
         const status = createElement(
             "span",
@@ -276,9 +377,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         meta.append(level, status);
 
+        parts.push(meta);
 
         // Actions
-
         const actions = createElement("div", "course-actions");
 
         const toggleBtn = createElement(
@@ -291,47 +392,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
         toggleBtn.addEventListener("click", function () {
 
-            course.status =
-                course.status === "published" ? "draft" : "published";
+            const previous = course.status;
 
-            if (saveCourses()) render();
+            course.status = previous === "published" ? "draft" : "published";
+
+            if (saveCourses()) {
+                render();
+            } else {
+                course.status = previous; // annule si la sauvegarde échoue
+            }
 
         });
 
-
-        const deleteBtn = createElement(
-            "button",
-            "delete-course",
-            "Supprimer"
-        );
+        const deleteBtn = createElement("button", "delete-course", "Supprimer");
 
         deleteBtn.type = "button";
 
         deleteBtn.addEventListener("click", function () {
 
-            if (confirm("Voulez-vous vraiment supprimer ce cours ?")) {
+            if (!confirm("Voulez-vous vraiment supprimer ce cours ?")) return;
 
-                courses = courses.filter(c => c.id !== course.id);
+            const backup = courses;
 
-                if (saveCourses()) render();
+            courses = courses.filter(c => c.id !== course.id);
 
+            if (saveCourses()) {
+                render();
+            } else {
+                courses = backup; // annule si la sauvegarde échoue
             }
 
         });
 
         actions.append(toggleBtn, deleteBtn);
 
-        info.append(
-            title,
-            subject,
-            chapter,
-            lesson,
-            course.description
-                ? createElement("p", "", course.description)
-                : document.createDocumentFragment(),
-            meta,
-            actions
-        );
+        parts.push(actions);
+
+        info.append(...parts);
 
         card.append(banner, info);
 
@@ -341,7 +438,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 10. FILTRES
+    // 11. FILTRES
     // =====================================
 
     function getFilteredCourses() {
@@ -370,14 +467,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 11. AFFICHAGE
+    // 12. AFFICHAGE
     // =====================================
 
     function render() {
 
         const filtered = getFilteredCourses();
 
-        coursesGrid.innerHTML = "";
+        coursesGrid.replaceChildren();
 
         filtered.forEach(course => {
 
@@ -394,7 +491,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // 12. AJOUT D'UN COURS
+    // 13. AJOUT D'UN COURS
     // =====================================
 
     courseForm.addEventListener("submit", function (event) {
@@ -409,35 +506,78 @@ document.addEventListener("DOMContentLoaded", function () {
         const description = courseDescription.value.trim();
         const status = courseStatus.value;
 
-        // Validation
         if (!title) {
+
             alert("Veuillez saisir le nom du cours.");
+
             courseName.focus();
+
             return;
+
         }
 
         if (!allowedSubjects.includes(subject)) {
+
             alert("Veuillez choisir une matière valide.");
+
             courseSubject.focus();
+
             return;
+
         }
 
         if (!allowedLevels.includes(level)) {
+
             alert("Veuillez choisir un niveau valide.");
+
             courseLevel.focus();
+
             return;
+
         }
 
-        if (!["published", "draft"].includes(status)) {
+        if (!allowedStatuses.includes(status)) {
+
             alert("Veuillez choisir un statut valide.");
+
             courseStatus.focus();
+
             return;
+
+        }
+
+        const pdfFile = coursePDF.files[0];
+
+        if (!pdfFile) {
+
+            alert("Veuillez sélectionner le document PDF du cours.");
+
+            coursePDF.focus();
+
+            return;
+
+        }
+
+        if (!isPDFFile(pdfFile)) {
+
+            alert("Le document doit être au format PDF.");
+
+            coursePDF.value = "";
+
+            pdfFileName.textContent = NO_FILE_TEXT;
+
+            coursePDF.focus();
+
+            return;
+
         }
 
         const newCourse = {
+
             id: (window.crypto && crypto.randomUUID)
                 ? crypto.randomUUID()
                 : "course-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+
             title: title,
             subject: subject,
             level: level,
@@ -445,34 +585,47 @@ document.addEventListener("DOMContentLoaded", function () {
             lesson: lesson,
             description: description,
             status: status,
-            icon: subjectIcons[subject] || "📚"
+
+            icon: subjectIcons[subject] || "📚",
+            createdAt: new Date().toISOString(),
+
+            // Informations du PDF (le fichier lui-même n'est pas stocké)
+            pdfName: pdfFile.name,
+            pdfType: pdfFile.type,
+            pdfSize: pdfFile.size
+
         };
 
         courses.push(newCourse);
 
-        // Si la sauvegarde échoue, on annule l'ajout
         if (!saveCourses()) {
+
             courses.pop();
+
             return;
+
         }
 
         closePanel();
+
         render();
 
     });
 
 
     // =====================================
-    // 13. EVENEMENTS DES FILTRES
+    // 14. EVENEMENTS DES FILTRES
     // =====================================
 
     courseSearch.addEventListener("input", render);
+
     subjectFilter.addEventListener("change", render);
+
     levelFilter.addEventListener("change", render);
 
 
     // =====================================
-    // 14. AFFICHAGE INITIAL
+    // 15. AFFICHAGE INITIAL
     // =====================================
 
     render();
