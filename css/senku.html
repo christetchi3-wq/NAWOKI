@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EDUSIRA | SENKU</title>
+
+    <link rel="stylesheet" href="senku.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="senku-container">
+
+        <!-- BARRE LATERALE -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+        <h2>EDUSIRA</h2>
+        <button id="closeSidebar">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <button class="new-chat" id="newChat">
+        <i class="fas fa-plus"></i>
+        Nouvelle conversation
+    </button>
+
+    <nav class="sidebar-menu">
+
+        <p class="menu-title">MENU</p>
+
+        <a href="#" class="active">
+            <i class="fas fa-robot"></i>
+            SENKU
+        </a>
+
+        <a href="#">
+            <i class="fas fa-book"></i>
+            Mes cours
+        </a>
+
+        <a href="#">
+            <i class="fas fa-folder"></i>
+            Mes documents
+        </a>
+
+    </nav>
+
+    <!-- HISTORIQUE DES CONVERSATIONS -->
+
+    <div class="history-section">
+
+        <p class="menu-title">HISTORIQUE</p>
+
+        <div class="conversation-history" id="conversationHistory">
+
+            <!-- Les conversations seront ajoutées automatiquement par JavaScript -->
+
+        </div>
+
+    </div>
+
+    <div class="sidebar-bottom">
+
+        <a href="#">
+            <i class="fas fa-cog"></i>
+            Paramètres
+        </a>
+
+    </div>
+
+ </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+
+        <main class="main-content">
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="assistant-info">
+                    <div class="assistant-avatar">
+                        <i class="fas fa-brain"></i>
+                    </div>
+
+                    <div>
+                        <h3>SENKU</h3>
+                        <span><i class="fas fa-circle"></i> Assistant pédagogique</span>
+                    </div>
+                </div>
+
+                <button class="profile-button">
+                    <i class="fas fa-user"></i>
+                </button>
+
+            </header>
+
+
+            <!-- ZONE DE CONVERSATION -->
+
+            <section class="chat-area" id="chatArea">
+
+                <div class="welcome-screen" id="welcomeScreen">
+
+                    <div class="welcome-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+
+                    <h1>Bonjour ! Je suis SENKU 👋</h1>
+
+                    <p>
+                        Ton assistant pédagogique intelligent.
+                        Que souhaites-tu apprendre aujourd'hui ?
+                    </p>
+
+
+                    <!-- SUGGESTIONS -->
+
+                    <div class="suggestion-grid">
+
+                        <button class="suggestion-card">
+                            <i class="fas fa-book-open"></i>
+                            <h4>Comprendre un cours</h4>
+                            <p>Découvre et comprends tes leçons.</p>
+                        </button>
+
+                        <button class="suggestion-card">
+                            <i class="fas fa-calculator"></i>
+                            <h4>Faire un exercice</h4>
+                            <p>Avance étape par étape.</p>
+                        </button>
+
+                        <button class="suggestion-card">
+                            <i class="fas fa-file-alt"></i>
+                            <h4>Résumer un chapitre</h4>
+                            <p>Obtiens une fiche de révision.</p>
+                        </button>
+
+                        <button class="suggestion-card">
+                            <i class="fas fa-globe"></i>
+                            <h4>Traduire une leçon</h4>
+                            <p>Comprends dans ta langue maternelle.</p>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGES -->
+
+                <div class="messages-container" id="messagesContainer"></div>
+
+            </section>
+
+
+            <!-- ZONE DE SAISIE -->
+
+            <footer class="chat-footer">
+
+                <div class="input-container">
+
+                    <button class="attachment-button" title="Joindre un document">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+
+                    <textarea
+                        id="messageInput"
+                        placeholder="Pose ta question à SENKU..."
+                        rows="1">
+                    </textarea>
+
+                    <button class="send-button" id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+
+                </div>
+
+                <div class="input-options">
+                    <span>
+                        <i class="fas fa-globe"></i>
+                        Langue : Selon mes instructions
+                    </span>
+
+                    <small>SENKU peut faire des erreurs. Vérifie les informations importantes.</small>
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="senku.js"></script>
+
+</body>
+</html>
