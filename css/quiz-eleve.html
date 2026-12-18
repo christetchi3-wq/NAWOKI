@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDUSIRA | Quiz</title>
+  <link rel="stylesheet" href="quiz-eleve.css" />
+  <script src="quiz-eleve.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>EDUSIRA</h2>
+    <a href="index.html">Accueil</a>
+    <a href="mes-cours-eleve.html">Mes cours</a>
+    <a href="quiz-eleve.html" class="active">Quiz</a>
+    <a href="meseleves.html">Mes élèves</a>
+  </aside>
+
+  <main class="main">
+    <div class="banner">
+      <h1>Espace Quiz</h1>
+      <p>Teste tes connaissances par matière et fais progresser ton score !</p>
+    </div>
+
+    <section id="subject-selection" class="grid">
+      <div class="card" data-subject="maths">
+        <h3>Mathématiques</h3>
+        <p>Fractions, calcul mental et logique.</p>
+        <button class="btn" type="button">Commencer →</button>
+      </div>
+      <div class="card" data-subject="francais">
+        <h3>Français</h3>
+        <p>Grammaire, conjugaison et orthographe.</p>
+        <button class="btn" type="button">Commencer →</button>
+      </div>
+      <div class="card" data-subject="histgeo">
+        <h3>Histoire-Géographie</h3>
+        <p>Repères géographiques et culture générale.</p>
+        <button class="btn" type="button">Commencer →</button>
+      </div>
+    </section>
+
+    <section id="quiz-box" class="hidden">
+      <div class="quiz-header">
+        <span id="quiz-title"></span>
+        <span id="question-counter"></span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <h2 id="question-text"></h2>
+      <div class="options" id="options-container"></div>
+    </section>
+
+    <section id="result-box" class="hidden center">
+      <h2>Quiz terminé !</h2>
+      <p id="final-score"></p>
+      <button class="btn" id="restart-btn" type="button">Choisir un autre quiz</button>
+    </section>
+  </main>
+</body>
+</html>
