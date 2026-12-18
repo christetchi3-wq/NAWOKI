@@ -1,0 +1,425 @@
+\<!DOCTYPE html>
+
+\<html lang="fr">
+
+\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<meta name="description" content="Espace de résumés et d'explications pédagogiques avec SENKU sur EDUSIRA.">
+
+<title>EDUSIRA | Résumés IA - SENKU</title>
+
+<link rel="stylesheet" href="resumes-ia-eleve.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+```
+
+\</head>
+
+\<body>
+
+```
+<!-- =====================================
+     1. BARRE LATERALE
+====================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EDUSIRA</span>
+        </div>
+
+        <p class="sidebar-subtitle">Espace élève</p>
+
+    </div>
+
+    <div class="sidebar-profile">
+
+        <div class="profile-avatar">
+            <i class="fas fa-user"></i>
+        </div>
+
+        <div class="profile-info">
+            <h3>Awa Koné</h3>
+            <span>Élève · CM2</span>
+        </div>
+
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Navigation principale">
+
+        <a href="dashboard-eleve.html" class="nav-link">
+            <i class="fas fa-house"></i>
+            <span>Accueil</span>
+        </a>
+
+        <a href="mes-cours-eleve.html" class="nav-link">
+            <i class="fas fa-book-open"></i>
+            <span>Mes cours</span>
+        </a>
+
+        <a href="resumes-ia-eleve.html" class="nav-link active" aria-current="page">
+            <i class="fas fa-robot"></i>
+            <span>Résumés IA</span>
+        </a>
+
+        <a href="mes-quiz-eleve.html" class="nav-link">
+            <i class="fas fa-clipboard-question"></i>
+            <span>Mes quiz</span>
+        </a>
+
+        <a href="mes-resultats-eleve.html" class="nav-link">
+            <i class="fas fa-chart-line"></i>
+            <span>Mes résultats</span>
+        </a>
+
+        <a href="profil-eleve.html" class="nav-link">
+            <i class="fas fa-user-circle"></i>
+            <span>Mon profil</span>
+        </a>
+
+        <a href="parametres-eleve.html" class="nav-link">
+            <i class="fas fa-gear"></i>
+            <span>Paramètres</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="connexion.html" class="nav-link logout-link">
+            <i class="fas fa-right-from-bracket"></i>
+            <span>Déconnexion</span>
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================
+     2. CONTENU PRINCIPAL
+====================================== -->
+
+<main class="main-content">
+
+    <!-- Barre supérieure -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button class="menu-toggle" id="menuToggle"
+                type="button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+                aria-controls="sidebar">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+            <div>
+                <h1>Résumés IA</h1>
+                <p>Apprends plus facilement avec SENKU</p>
+            </div>
+
+        </div>
+
+        <div class="topbar-right">
+
+            <button class="notification-btn" type="button"
+                aria-label="Notifications">
+
+                <i class="fas fa-bell"></i>
+                <span class="notification-dot"></span>
+
+            </button>
+
+            <div class="topbar-profile">
+
+                <div class="topbar-avatar">
+                    A
+                </div>
+
+                <div class="topbar-profile-info">
+                    <strong>Awa Koné</strong>
+                    <span>Élève</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         3. PRESENTATION DE SENKU
+    ====================================== -->
+
+    <section class="senku-welcome">
+
+        <div class="senku-welcome-content">
+
+            <span class="welcome-badge">
+                <i class="fas fa-sparkles"></i>
+                TON ASSISTANT INTELLIGENT
+            </span>
+
+            <h2>Bonjour Awa ! Prête à apprendre ?</h2>
+
+            <p>
+                Avec SENKU, tu peux comprendre tes leçons,
+                obtenir des résumés simples et découvrir
+                de nouvelles notions à ton rythme.
+            </p>
+
+        </div>
+
+        <div class="senku-welcome-icon">
+            <i class="fas fa-robot"></i>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         4. CHOIX DU COURS
+    ====================================== -->
+
+    <section class="lesson-selection">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Que veux-tu apprendre aujourd'hui ?</h2>
+                <p>Choisis une matière et un chapitre.</p>
+            </div>
+
+        </div>
+
+        <div class="selection-grid">
+
+            <div class="form-group">
+
+                <label for="subjectSelect">
+                    <i class="fas fa-book"></i>
+                    Matière
+                </label>
+
+                <select id="subjectSelect">
+                    <option value="">Choisir une matière</option>
+                    <option value="Mathématiques">Mathématiques</option>
+                    <option value="Français">Français</option>
+                    <option value="Sciences">Sciences</option>
+                    <option value="Histoire-Géographie">Histoire-Géographie</option>
+                    <option value="Anglais">Anglais</option>
+                    <option value="Éducation civique">Éducation civique</option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="chapterSelect">
+                    <i class="fas fa-bookmark"></i>
+                    Chapitre
+                </label>
+
+                <select id="chapterSelect" disabled>
+                    <option value="">Choisir d'abord une matière</option>
+                </select>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         5. ESPACE DE DISCUSSION SENKU
+    ====================================== -->
+
+    <section class="senku-chat-section">
+
+        <div class="chat-header">
+
+            <div class="chat-title">
+
+                <div class="senku-avatar">
+                    <i class="fas fa-robot"></i>
+                    <span class="online-indicator"></span>
+                </div>
+
+                <div>
+                    <h2>Assistant SENKU</h2>
+                    <span class="assistant-status">
+                        <i class="fas fa-circle"></i>
+                        Ton compagnon d'apprentissage
+                    </span>
+                </div>
+
+            </div>
+
+            <span class="ai-badge">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                IA pédagogique
+            </span>
+
+        </div>
+
+
+        <!-- Messages -->
+
+        <div class="chat-messages" id="chatMessages"
+            aria-live="polite">
+
+            <div class="message assistant-message">
+
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+
+                <div class="message-content">
+
+                    <div class="message-author">
+                        SENKU
+                    </div>
+
+                    <div class="message-bubble">
+
+                        Salut Awa ! Je suis SENKU, ton assistant pédagogique.
+
+                        <br><br>
+
+                        Choisis une matière et un chapitre,
+                        puis dis-moi ce que tu souhaites comprendre.
+
+                        <br><br>
+
+                        Je peux t'aider à faire un résumé,
+                        expliquer une leçon ou répondre à tes questions !
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Suggestions -->
+
+        <div class="quick-suggestions">
+
+            <span>Essaie de demander :</span>
+
+            <button type="button" class="suggestion-btn"
+                data-message="Fais-moi un résumé de cette leçon.">
+
+                <i class="fas fa-file-lines"></i>
+                Résumer la leçon
+
+            </button>
+
+            <button type="button" class="suggestion-btn"
+                data-message="Explique-moi cette leçon simplement.">
+
+                <i class="fas fa-lightbulb"></i>
+                M'expliquer simplement
+
+            </button>
+
+            <button type="button" class="suggestion-btn"
+                data-message="Donne-moi un exemple pour mieux comprendre.">
+
+                <i class="fas fa-list-check"></i>
+                Donner un exemple
+
+            </button>
+
+        </div>
+
+
+        <!-- Zone de saisie -->
+
+        <form class="chat-input-area" id="chatForm">
+
+            <div class="chat-input-wrapper">
+
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Écris ta question à SENKU..."
+                    autocomplete="off"
+                    aria-label="Écris ta question à SENKU"
+                >
+
+                <button type="submit" id="sendMessage"
+                    aria-label="Envoyer le message">
+
+                    <i class="fas fa-paper-plane"></i>
+
+                </button>
+
+            </div>
+
+            <p class="chat-disclaimer">
+                <i class="fas fa-info-circle"></i>
+                Les réponses affichées sont des exemples dans cette version de démonstration.
+            </p>
+
+        </form>
+
+    </section>
+
+
+    <!-- =====================================
+         6. CONSEILS D'UTILISATION
+    ====================================== -->
+
+    <section class="learning-tips">
+
+        <div class="tips-icon">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+
+        <div class="tips-content">
+
+            <h3>Un conseil de SENKU</h3>
+
+            <p>
+                N'hésite pas à poser plusieurs questions.
+                Apprendre, c'est aussi prendre le temps
+                de comprendre chaque étape !
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Pied de page -->
+
+    <footer class="page-footer">
+
+        <p>
+            © 2026 EDUSIRA — Apprendre autrement avec SENKU.
+        </p>
+
+    </footer>
+
+</main>
+
+
+<script src="resumes-ia-eleve.js"></script>
+```
+
+\</body> \</html>

@@ -9,7 +9,6 @@
 
     <link rel="stylesheet" href="dashboard-eleve.css">
 
-    <!-- Icônes -->
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
@@ -17,24 +16,16 @@
 
 <body>
 
-    <!-- CONTENEUR PRINCIPAL -->
-
     <div class="dashboard-container">
-
 
         <!-- BARRE LATÉRALE -->
 
         <aside class="sidebar" id="sidebar">
 
-            <!-- LOGO -->
-
             <div class="logo">
                 <i class="fa-solid fa-book-open"></i>
                 <span>EDUSIRA</span>
             </div>
-
-
-            <!-- PROFIL ÉLÈVE -->
 
             <div class="student-profile">
 
@@ -48,7 +39,6 @@
                 </div>
 
             </div>
-
 
             <!-- MENU DE NAVIGATION -->
 
@@ -64,17 +54,17 @@
                     <span>Mes cours</span>
                 </a>
 
-                <a href="resumes-ia.html">
+                <a href="resumes-ia-eleve.html">
                     <i class="fa-solid fa-wand-magic-sparkles"></i>
                     <span>Résumés IA</span>
                 </a>
 
-                <a href="quiz-eleve.html">
+                <a href="mes-quiz-eleve.html">
                     <i class="fa-solid fa-clipboard-question"></i>
-                    <span>Quiz</span>
+                    <span>Mes quiz</span>
                 </a>
 
-                <a href="resultats-eleve.html">
+                <a href="mes-resultats-eleve.html">
                     <i class="fa-solid fa-chart-line"></i>
                     <span>Mes résultats</span>
                 </a>
@@ -84,10 +74,12 @@
                     <span>Mon profil</span>
                 </a>
 
+                <a href="parametres-eleve.html">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Paramètres</span>
+                </a>
+
             </nav>
-
-
-            <!-- DÉCONNEXION -->
 
             <div class="sidebar-bottom">
 
@@ -98,35 +90,35 @@
 
             </div>
 
-         </aside>
+        </aside>
 
 
+        <!-- CONTENU PRINCIPAL -->
 
-         <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
 
-          <main class="main-content">
             <!-- NAVIGATION RETOUR -->
 
-         <div class="back-navigation">
+            <div class="back-navigation">
 
-          <button id="backButton" type="button">
-            <i class="fa-solid fa-arrow-left"></i>
-             Retour
-           </button>
+                <button id="backButton" type="button">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Retour
+                </button>
 
-          <a href="dashboard-eleve.html" class="home-link">
-            <i class="fa-solid fa-house"></i>
-             Accueil
-          </a>
+                <a href="dashboard-eleve.html" class="home-link">
+                    <i class="fa-solid fa-house"></i>
+                    Accueil
+                </a>
 
-         </div>
+            </div>
 
 
             <!-- BARRE SUPÉRIEURE -->
 
             <header class="topbar">
 
-                <button id="menuToggle" class="menu-toggle">
+                <button id="menuToggle" class="menu-toggle" type="button">
                     <i class="fa-solid fa-bars"></i>
                 </button>
 
@@ -135,14 +127,14 @@
                     <i class="fa-solid fa-magnifying-glass"></i>
 
                     <input type="text"
+                        id="dashboardSearch"
                         placeholder="Rechercher un cours, un résumé, un quiz...">
 
                 </div>
 
-
                 <div class="topbar-right">
 
-                    <button class="notification-btn">
+                    <button class="notification-btn" type="button">
                         <i class="fa-regular fa-bell"></i>
                         <span class="notification-dot"></span>
                     </button>
@@ -167,7 +159,6 @@
             </header>
 
 
-
             <!-- ESPACE DE BIENVENUE -->
 
             <section class="welcome-section">
@@ -181,7 +172,7 @@
                         avec l'aide de SENKU.
                     </p>
 
-                    <button class="welcome-btn">
+                    <button class="welcome-btn" id="startLearningBtn" type="button">
                         <i class="fa-solid fa-rocket"></i>
                         Commencer à apprendre
                     </button>
@@ -189,13 +180,10 @@
                 </div>
 
                 <div class="welcome-illustration">
-
                     <i class="fa-solid fa-robot"></i>
-
                 </div>
 
             </section>
-
 
 
             <!-- MES COURS -->
@@ -216,22 +204,20 @@
 
                 </div>
 
-
                 <div class="courses-grid" id="coursesGrid">
 
-                    <!-- Les cours seront ajoutés ici -->
+                    <!-- Les matières seront ajoutées par JavaScript -->
 
                 </div>
 
             </section>
 
 
-
             <!-- OUTILS D'APPRENTISSAGE -->
 
             <section class="learning-tools">
 
-                <!-- RÉSUMÉ IA -->
+                <!-- RÉSUMÉS IA -->
 
                 <div class="tool-card summary-card">
 
@@ -245,7 +231,7 @@
                         de tes cours avec SENKU.
                     </p>
 
-                    <button>
+                    <button type="button" data-page="resumes">
                         Générer un résumé
                     </button>
 
@@ -266,7 +252,7 @@
                         des quiz interactifs.
                     </p>
 
-                    <button>
+                    <button type="button" data-page="quiz">
                         Commencer un quiz
                     </button>
 
@@ -309,16 +295,19 @@
 
                     </div>
 
+                    <button type="button" data-page="resultats">
+                        Voir mes résultats
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
                 </div>
 
             </section>
 
 
-
             <!-- DERNIÈRES ACTIVITÉS ET ACTUALITÉS -->
 
             <section class="bottom-section">
-
 
                 <div class="recent-courses">
 
@@ -363,17 +352,17 @@
             </section>
 
 
-
             <!-- ASSISTANT SENKU -->
 
-            <div class="senku-button" id="senkuButton">
+            <a href="resumes-ia-eleve.html"
+                class="senku-button"
+                id="senkuButton">
 
                 <i class="fa-solid fa-robot"></i>
 
                 <span>Besoin d'aide ? SENKU est là !</span>
 
-            </div>
-
+            </a>
 
         </main>
 

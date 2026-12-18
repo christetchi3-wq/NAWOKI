@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Teste tes connaissances avec les quiz EDUSIRA.">
+
+<title>EDUSIRA | Mes quiz</title>
+
+<link rel="stylesheet" href="mes-quiz-eleve.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="mes-quiz-eleve.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- =====================================
+     BARRE LATÉRALE
+====================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EDUSIRA</span>
+        </div>
+
+        <p class="sidebar-subtitle">Espace élève</p>
+
+    </div>
+
+    <div class="sidebar-profile">
+
+        <div class="profile-avatar">
+            <i class="fas fa-user"></i>
+        </div>
+
+        <div class="profile-info">
+            <h3>Awa Koné</h3>
+            <span>Élève · CM2</span>
+        </div>
+
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Navigation principale">
+
+        <a href="dashboard-eleve.html" class="nav-link">
+            <i class="fas fa-house"></i>
+            <span>Accueil</span>
+        </a>
+
+        <a href="mes-cours-eleve.html" class="nav-link">
+            <i class="fas fa-book-open"></i>
+            <span>Mes cours</span>
+        </a>
+
+        <a href="resumes-ia-eleve.html" class="nav-link">
+            <i class="fas fa-robot"></i>
+            <span>Résumés IA</span>
+        </a>
+
+        <a href="mes-quiz-eleve.html" class="nav-link active" aria-current="page">
+            <i class="fas fa-clipboard-question"></i>
+            <span>Mes quiz</span>
+        </a>
+
+        <a href="mes-resultats-eleve.html" class="nav-link">
+            <i class="fas fa-chart-line"></i>
+            <span>Mes résultats</span>
+        </a>
+
+        <a href="profil-eleve.html" class="nav-link">
+            <i class="fas fa-user-circle"></i>
+            <span>Mon profil</span>
+        </a>
+
+        <a href="parametres-eleve.html" class="nav-link">
+            <i class="fas fa-gear"></i>
+            <span>Paramètres</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="connexion.html" class="nav-link logout-link">
+            <i class="fas fa-right-from-bracket"></i>
+            <span>Déconnexion</span>
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================
+     CONTENU PRINCIPAL
+====================================== -->
+
+<main class="main-content">
+
+
+    <!-- BARRE SUPÉRIEURE -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button class="menu-toggle" id="menuToggle"
+                type="button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+                aria-controls="sidebar">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+            <div>
+                <h1>Mes quiz</h1>
+                <p>Teste tes connaissances et progresse à ton rythme.</p>
+            </div>
+
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="topbar-profile">
+
+                <div class="topbar-avatar">A</div>
+
+                <div class="topbar-profile-info">
+                    <strong>Awa Koné</strong>
+                    <span>Élève</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         BANNIÈRE D'ACCUEIL
+    ====================================== -->
+
+    <section class="quiz-welcome">
+
+        <div class="welcome-content">
+
+            <span class="welcome-badge">
+                <i class="fas fa-lightbulb"></i>
+                ESPACE D'ENTRAÎNEMENT
+            </span>
+
+            <h2>Espace Quiz</h2>
+
+            <p>
+                Teste tes connaissances par matière et fais progresser ton score !
+            </p>
+
+        </div>
+
+        <div class="welcome-icon">
+            <i class="fas fa-brain"></i>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         SÉLECTION DES MATIÈRES
+    ====================================== -->
+
+    <section id="subject-selection">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Choisis une matière</h2>
+                <p>Sélectionne un quiz pour commencer ton entraînement.</p>
+            </div>
+
+        </div>
+
+
+        <div class="quiz-grid">
+
+
+            <!-- MATHÉMATIQUES -->
+
+            <article class="quiz-card" data-subject="maths">
+
+                <div class="quiz-card-icon maths-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+
+                <div class="quiz-card-content">
+
+                    <span class="subject-label">MATHÉMATIQUES</span>
+
+                    <h3>Mathématiques</h3>
+
+                    <p>
+                        Fractions, calcul mental et logique.
+                    </p>
+
+                </div>
+
+                <button class="start-btn" type="button">
+                    Commencer →
+                </button>
+
+            </article>
+
+
+            <!-- FRANÇAIS -->
+
+            <article class="quiz-card" data-subject="francais">
+
+                <div class="quiz-card-icon francais-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+
+                <div class="quiz-card-content">
+
+                    <span class="subject-label">FRANÇAIS</span>
+
+                    <h3>Français</h3>
+
+                    <p>
+                        Grammaire, conjugaison et orthographe.
+                    </p>
+
+                </div>
+
+                <button class="start-btn" type="button">
+                    Commencer →
+                </button>
+
+            </article>
+
+
+            <!-- HISTOIRE-GÉOGRAPHIE -->
+
+            <article class="quiz-card" data-subject="histgeo">
+
+                <div class="quiz-card-icon histoire-icon">
+                    <i class="fas fa-globe-africa"></i>
+                </div>
+
+                <div class="quiz-card-content">
+
+                    <span class="subject-label">CULTURE GÉNÉRALE</span>
+
+                    <h3>Histoire-Géographie</h3>
+
+                    <p>
+                        Géographie, histoire et culture générale.
+                    </p>
+
+                </div>
+
+                <button class="start-btn" type="button">
+                    Commencer →
+                </button>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         ZONE DU QUIZ
+    ====================================== -->
+
+    <section id="quiz-box" class="quiz-container hidden">
+
+        <div class="quiz-top">
+
+            <div>
+                <span class="quiz-label">QUIZ EN COURS</span>
+                <h2 id="quiz-title">Mathématiques</h2>
+            </div>
+
+            <span id="question-counter">Question 1 / 2</span>
+
+        </div>
+
+        <div class="progress-info">
+
+            <span>Progression</span>
+
+            <span id="progress-percentage">0 %</span>
+
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="question-content">
+
+            <span class="question-label">QUESTION</span>
+
+            <h3 id="question-text"></h3>
+
+            <div class="options" id="options-container"></div>
+
+        </div>
+
+        <div class="quiz-feedback hidden" id="quiz-feedback" aria-live="polite"></div>
+
+        <div class="quiz-actions">
+
+            <button class="secondary-btn" id="quit-quiz-btn" type="button">
+                <i class="fas fa-arrow-left"></i>
+                Quitter le quiz
+            </button>
+
+            <button class="next-btn hidden" id="next-question-btn" type="button">
+                Question suivante
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         RÉSULTATS DU QUIZ
+    ====================================== -->
+
+    <section id="result-box" class="result-container hidden">
+
+        <div class="result-icon">
+            <i class="fas fa-trophy"></i>
+        </div>
+
+        <span class="result-label">RÉSULTAT DE TON QUIZ</span>
+
+        <h2>Quiz terminé !</h2>
+
+        <p class="result-description">
+            Voici le résultat de ton entraînement.
+        </p>
+
+        <div class="result-score" id="final-score">
+            0 / 2
+        </div>
+
+        <p id="result-percentage"></p>
+
+        <div class="result-message" id="result-message"></div>
+
+        <div class="result-actions">
+
+            <button class="secondary-btn" id="restart-btn" type="button">
+                <i class="fas fa-book-open"></i>
+                Autres quiz
+            </button>
+
+            <button class="next-btn" id="retry-btn" type="button">
+                <i class="fas fa-rotate-right"></i>
+                Recommencer
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="page-footer">
+
+        <p>
+            © 2026 EDUSIRA — Apprendre autrement avec SENKU.
+        </p>
+
+    </footer>
+
+</main>
+
+</body>
+</html>

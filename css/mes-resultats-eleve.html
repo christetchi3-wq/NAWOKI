@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+    content="Consulte tes résultats scolaires, suis tes progrès et découvre tes performances sur EDUSIRA.">
+
+<title>EDUSIRA | Mes résultats</title>
+
+<link rel="stylesheet" href="mes-resultats-eleve.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="mes-resultats-eleve.js" defer></script>
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- =====================================
+         BARRE LATÉRALE
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EDUSIRA</span>
+            </div>
+
+            <p class="sidebar-subtitle">Espace élève</p>
+
+        </div>
+
+        <div class="sidebar-profile">
+
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div class="profile-info">
+                <h3>Awa Koné</h3>
+                <p>Élève en CM2</p>
+            </div>
+
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Navigation principale">
+
+            <a href="dashboard-eleve.html" class="nav-link">
+                <i class="fas fa-house"></i>
+                <span>Accueil</span>
+            </a>
+
+            <a href="mes-cours-eleve.html" class="nav-link">
+                <i class="fas fa-book-open"></i>
+                <span>Mes cours</span>
+            </a>
+
+            <a href="resumes-ia-eleve.html" class="nav-link">
+                <i class="fas fa-robot"></i>
+                <span>Résumés IA</span>
+            </a>
+
+            <a href="mes-quiz-eleve.html" class="nav-link">
+                <i class="fas fa-clipboard-question"></i>
+                <span>Mes quiz</span>
+            </a>
+
+            <a href="mes-resultats-eleve.html"
+                class="nav-link active"
+                aria-current="page">
+
+                <i class="fas fa-chart-line"></i>
+                <span>Mes résultats</span>
+
+            </a>
+
+            <a href="profil-eleve.html" class="nav-link">
+                <i class="fas fa-user-circle"></i>
+                <span>Mon profil</span>
+            </a>
+
+            <a href="parametres-eleve.html" class="nav-link">
+                <i class="fas fa-gear"></i>
+                <span>Paramètres</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="connexion.html" class="nav-link logout-link">
+                <i class="fas fa-right-from-bracket"></i>
+                <span>Déconnexion</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         CONTENU PRINCIPAL
+    ====================================== -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false"
+                    aria-controls="sidebar">
+
+                    <i class="fas fa-bars"></i>
+
+                </button>
+
+                <div>
+                    <h1>Mes résultats</h1>
+                    <p>Découvre tes progrès et tes performances.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn"
+                    type="button"
+                    aria-label="Notifications">
+
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-dot"></span>
+
+                </button>
+
+                <div class="topbar-profile">
+
+                    <div class="topbar-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <span>Awa Koné</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- BIENVENUE -->
+
+        <section class="results-welcome">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">
+                    <i class="fas fa-trophy"></i>
+                    Ton espace de progression
+                </span>
+
+                <h2>Bravo Awa ! Continue tes efforts.</h2>
+
+                <p>
+                    Chaque exercice est une occasion d'apprendre.
+                    Consulte tes résultats et découvre tes progrès.
+                </p>
+
+            </div>
+
+            <div class="welcome-illustration">
+                <i class="fas fa-medal"></i>
+            </div>
+
+        </section>
+
+
+        <!-- RACCOURCI VERS LE PROFIL -->
+
+        <section class="profile-shortcut">
+
+            <div>
+                <h2>
+                    <i class="fas fa-user-circle"></i>
+                    Mon espace personnel
+                </h2>
+
+                <p>
+                    Consulte tes informations personnelles et
+                    personnalise ton profil.
+                </p>
+            </div>
+
+            <a href="profil-eleve.html" class="profile-shortcut-btn">
+                Consulter mon profil
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+
+        <!-- STATISTIQUES GÉNÉRALES -->
+
+        <section class="stats-section" aria-labelledby="statsTitle">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2 id="statsTitle">Vue d'ensemble</h2>
+                    <p>Voici le résumé de tes performances.</p>
+                </div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon average-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <p>Moyenne générale</p>
+                        <h3 id="generalAverage">16,5/20</h3>
+                        <span class="stat-description">
+                            Très bon travail !
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon quiz-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <p>Quiz effectués</p>
+                        <h3 id="totalQuizzes">12</h3>
+                        <span class="stat-description">
+                            Évaluations réalisées
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon success-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <p>Taux de réussite</p>
+                        <h3 id="successRate">85%</h3>
+                        <span class="stat-description">
+                            Tes bonnes réponses
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon best-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+
+                    <div class="stat-info">
+                        <p>Meilleure note</p>
+                        <h3 id="bestScore">19/20</h3>
+                        <span class="stat-description">
+                            Ton meilleur résultat
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESSION PAR MATIÈRE -->
+
+        <section class="progress-section"
+            aria-labelledby="progressTitle">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2 id="progressTitle">
+                        Ma progression par matière
+                    </h2>
+
+                    <p>
+                        Observe tes performances dans chaque matière.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="progress-grid" id="subjectProgress">
+
+                <div class="progress-card">
+
+                    <div class="progress-card-header">
+
+                        <div class="subject-icon math-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+
+                        <div>
+                            <h3>Mathématiques</h3>
+                            <p>4 évaluations</p>
+                        </div>
+
+                        <strong>90%</strong>
+
+                    </div>
+
+                    <div class="progress-bar"
+                        role="progressbar"
+                        aria-label="Progression en mathématiques"
+                        aria-valuenow="90"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+
+                        <div class="progress-fill"
+                            style="width: 90%;"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-card">
+
+                    <div class="progress-card-header">
+
+                        <div class="subject-icon french-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+
+                        <div>
+                            <h3>Français</h3>
+                            <p>3 évaluations</p>
+                        </div>
+
+                        <strong>80%</strong>
+
+                    </div>
+
+                    <div class="progress-bar"
+                        role="progressbar"
+                        aria-label="Progression en français"
+                        aria-valuenow="80"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+
+                        <div class="progress-fill"
+                            style="width: 80%;"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-card">
+
+                    <div class="progress-card-header">
+
+                        <div class="subject-icon science-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+
+                        <div>
+                            <h3>Sciences</h3>
+                            <p>2 évaluations</p>
+                        </div>
+
+                        <strong>85%</strong>
+
+                    </div>
+
+                    <div class="progress-bar"
+                        role="progressbar"
+                        aria-label="Progression en sciences"
+                        aria-valuenow="85"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+
+                        <div class="progress-fill"
+                            style="width: 85%;"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-card">
+
+                    <div class="progress-card-header">
+
+                        <div class="subject-icon history-icon">
+                            <i class="fas fa-earth-africa"></i>
+                        </div>
+
+                        <div>
+                            <h3>Histoire-Géographie</h3>
+                            <p>2 évaluations</p>
+                        </div>
+
+                        <strong>75%</strong>
+
+                    </div>
+
+                    <div class="progress-bar"
+                        role="progressbar"
+                        aria-label="Progression en histoire-géographie"
+                        aria-valuenow="75"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+
+                        <div class="progress-fill"
+                            style="width: 75%;"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-card">
+
+                    <div class="progress-card-header">
+
+                        <div class="subject-icon english-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+
+                        <div>
+                            <h3>Anglais</h3>
+                            <p>1 évaluation</p>
+                        </div>
+
+                        <strong>95%</strong>
+
+                    </div>
+
+                    <div class="progress-bar"
+                        role="progressbar"
+                        aria-label="Progression en anglais"
+                        aria-valuenow="95"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+
+                        <div class="progress-fill"
+                            style="width: 95%;"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-card">
+
+                    <div class="progress-card-header">
+
+                        <div class="subject-icon civic-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+
+                        <div>
+                            <h3>Éducation civique</h3>
+                            <p>1 évaluation</p>
+                        </div>
+
+                        <strong>86%</strong>
+
+                    </div>
+
+                    <div class="progress-bar"
+                        role="progressbar"
+                        aria-label="Progression en éducation civique"
+                        aria-valuenow="86"
+                        aria-valuemin="0"
+                        aria-valuemax="100">
+
+                        <div class="progress-fill"
+                            style="width: 86%;"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORIQUE DES ÉVALUATIONS -->
+
+        <section class="history-section"
+            aria-labelledby="historyTitle">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2 id="historyTitle">
+                        Historique des évaluations
+                    </h2>
+
+                    <p>
+                        Retrouve les notes de tes derniers quiz.
+                    </p>
+                </div>
+
+                <div class="history-filter">
+
+                    <label for="subjectFilter">
+                        Filtrer par matière
+                    </label>
+
+                    <select id="subjectFilter"
+                        aria-label="Filtrer les résultats par matière">
+
+                        <option value="all">
+                            Toutes les matières
+                        </option>
+
+                        <option value="Mathématiques">
+                            Mathématiques
+                        </option>
+
+                        <option value="Français">
+                            Français
+                        </option>
+
+                        <option value="Sciences">
+                            Sciences
+                        </option>
+
+                        <option value="Histoire-Géographie">
+                            Histoire-Géographie
+                        </option>
+
+                        <option value="Anglais">
+                            Anglais
+                        </option>
+
+                        <option value="Éducation civique">
+                            Éducation civique
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="history-table-container">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Évaluation</th>
+                            <th>Matière</th>
+                            <th>Date</th>
+                            <th>Note</th>
+                            <th>Résultat</th>
+                            <th>Détails</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultsTableBody">
+                        <!-- Résultats générés par JavaScript -->
+                    </tbody>
+
+                </table>
+
+                <div class="empty-history"
+                    id="emptyHistory"
+                    style="display: none;">
+
+                    <i class="fas fa-folder-open"></i>
+
+                    <h3>Aucun résultat trouvé</h3>
+
+                    <p>
+                        Tu n'as pas encore d'évaluation dans cette matière.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONSEIL DE SENKU -->
+
+        <section class="senku-advice">
+
+            <div class="senku-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+
+            <div class="senku-content">
+
+                <span>Conseil de SENKU</span>
+
+                <h3>Continue à apprendre chaque jour !</h3>
+
+                <p>
+                    Consulte régulièrement tes résultats pour identifier
+                    les matières dans lesquelles tu peux encore progresser.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FENÊTRE DES DÉTAILS -->
+
+        <div class="result-modal"
+            id="resultModal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+            aria-hidden="true">
+
+            <div class="modal-content">
+
+                <button class="close-modal"
+                    id="closeModal"
+                    type="button"
+                    aria-label="Fermer la fenêtre des détails">
+
+                    <i class="fas fa-times"></i>
+
+                </button>
+
+                <div class="modal-icon">
+                    <i class="fas fa-file-circle-check"></i>
+                </div>
+
+                <h2 id="modalTitle">
+                    Détails de l'évaluation
+                </h2>
+
+                <div class="modal-details" id="modalDetails">
+                    <!-- Informations ajoutées par JavaScript -->
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+            <p>
+                © 2026 EDUSIRA — Apprendre autrement avec SENKU.
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

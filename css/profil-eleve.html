@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Profil de l'élève sur EDUSIRA.">
+
+<title>EDUSIRA | Mon profil</title>
+
+<link rel="stylesheet" href="profil-eleve.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="profil-eleve.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- =====================================
+     BARRE LATÉRALE
+====================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EDUSIRA</span>
+        </div>
+
+        <p class="sidebar-subtitle">Espace élève</p>
+
+    </div>
+
+    <div class="sidebar-profile">
+
+        <div class="profile-avatar">
+            <i class="fas fa-user"></i>
+        </div>
+
+        <div class="profile-info">
+            <h3>Awa Koné</h3>
+            <span>Élève · CM2</span>
+        </div>
+
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Navigation principale">
+
+        <a href="dashboard-eleve.html" class="nav-link">
+            <i class="fas fa-house"></i>
+            <span>Accueil</span>
+        </a>
+
+        <a href="mes-cours-eleve.html" class="nav-link">
+            <i class="fas fa-book-open"></i>
+            <span>Mes cours</span>
+        </a>
+
+        <a href="resumes-ia-eleve.html" class="nav-link">
+            <i class="fas fa-robot"></i>
+            <span>Résumés IA</span>
+        </a>
+
+        <a href="mes-quiz-eleve.html" class="nav-link">
+            <i class="fas fa-clipboard-question"></i>
+            <span>Mes quiz</span>
+        </a>
+
+        <a href="mes-resultats-eleve.html" class="nav-link">
+            <i class="fas fa-chart-line"></i>
+            <span>Mes résultats</span>
+        </a>
+
+        <a href="profil-eleve.html"
+            class="nav-link active"
+            aria-current="page">
+
+            <i class="fas fa-user-circle"></i>
+            <span>Mon profil</span>
+
+        </a>
+
+        <a href="parametres-eleve.html" class="nav-link">
+            <i class="fas fa-gear"></i>
+            <span>Paramètres</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="connexion.html" class="nav-link logout-link">
+            <i class="fas fa-right-from-bracket"></i>
+            <span>Déconnexion</span>
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================
+     CONTENU PRINCIPAL
+====================================== -->
+
+<main class="main-content">
+
+    <!-- BARRE SUPÉRIEURE -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button class="menu-toggle" id="menuToggle"
+                type="button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+                aria-controls="sidebar">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+            <div>
+                <h1>Mon profil</h1>
+                <p>Consulte et personnalise tes informations.</p>
+            </div>
+
+        </div>
+
+        <div class="topbar-right">
+
+            <button class="notification-btn" type="button"
+                aria-label="Notifications">
+
+                <i class="fas fa-bell"></i>
+
+            </button>
+
+            <div class="topbar-profile">
+
+                <div class="topbar-avatar">A</div>
+
+                <div class="topbar-profile-info">
+                    <strong>Awa Koné</strong>
+                    <span>Élève</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- PRÉSENTATION DU PROFIL -->
+
+    <section class="profile-welcome">
+
+        <div>
+            <span class="welcome-badge">
+                <i class="fas fa-user-graduate"></i>
+                MON ESPACE PERSONNEL
+            </span>
+
+            <h2>Bienvenue sur ton profil !</h2>
+
+            <p>
+                Retrouve tes informations personnelles et
+                les détails de ton parcours scolaire.
+            </p>
+        </div>
+
+        <div class="welcome-icon">
+            <i class="fas fa-id-card"></i>
+        </div>
+
+    </section>
+
+
+    <!-- CARTE PROFIL -->
+
+    <section class="profile-overview">
+
+        <div class="profile-picture-container">
+
+            <div class="large-avatar" id="profileAvatar">
+                A
+            </div>
+
+            <span class="profile-status">
+                <i class="fas fa-circle"></i>
+                Compte élève
+            </span>
+
+        </div>
+
+        <div class="profile-overview-info">
+
+            <h2 id="displayName">Awa Koné</h2>
+
+            <p id="displayClass">Élève en CM2</p>
+
+            <span class="profile-email" id="displayEmail">
+                awa.kone@example.com
+            </span>
+
+        </div>
+
+        <div class="profile-overview-badge">
+            <i class="fas fa-graduation-cap"></i>
+            Espace élève
+        </div>
+
+    </section>
+
+
+    <!-- RACCOURCI VERS LES RÉSULTATS -->
+
+    <section class="profile-section profile-results-link">
+
+        <div class="section-heading">
+            <div>
+                <h2>
+                    <i class="fas fa-chart-line"></i>
+                    Suivi scolaire
+                </h2>
+
+                <p>Consulte tes performances et tes progrès.</p>
+            </div>
+        </div>
+
+        <a href="mes-resultats-eleve.html" class="save-btn">
+            <i class="fas fa-chart-bar"></i>
+            Voir mes résultats
+            <i class="fas fa-arrow-right"></i>
+        </a>
+
+    </section>
+
+
+    <!-- INFORMATIONS PERSONNELLES -->
+
+    <section class="profile-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>
+                    <i class="fas fa-user"></i>
+                    Informations personnelles
+                </h2>
+
+                <p>Les informations associées à ton compte.</p>
+            </div>
+
+        </div>
+
+        <form id="profileForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="firstName">Prénom</label>
+                    <input type="text" id="firstName" value="Awa" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Nom</label>
+                    <input type="text" id="lastName" value="Koné" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Adresse e-mail</label>
+                    <input type="email" id="email"
+                        value="awa.kone@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="birthDate">Date de naissance</label>
+                    <input type="date" id="birthDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentLevel">Classe</label>
+
+                    <select id="studentLevel">
+                        <option value="CP1">CP1</option>
+                        <option value="CP2">CP2</option>
+                        <option value="CE1">CE1</option>
+                        <option value="CE2">CE2</option>
+                        <option value="CM1">CM1</option>
+                        <option value="CM2" selected>CM2</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="school">Établissement scolaire</label>
+                    <input type="text" id="school"
+                        placeholder="Nom de ton établissement">
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="reset" class="reset-btn">
+                    <i class="fas fa-rotate-left"></i>
+                    Annuler
+                </button>
+
+                <button type="submit" class="save-btn">
+                    <i class="fas fa-floppy-disk"></i>
+                    Enregistrer les modifications
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- PRÉFÉRENCES D'APPRENTISSAGE -->
+
+    <section class="profile-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>
+                    <i class="fas fa-book-open"></i>
+                    Préférences d'apprentissage
+                </h2>
+
+                <p>Personnalise ton expérience éducative.</p>
+            </div>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="preferredLanguage">Langue préférée</label>
+
+                <select id="preferredLanguage">
+                    <option value="Français">Français</option>
+                    <option value="Anglais">Anglais</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="learningMode">Mode d'apprentissage</label>
+
+                <select id="learningMode">
+                    <option value="Explications simples">
+                        Explications simples
+                    </option>
+
+                    <option value="Exemples pratiques">
+                        Exemples pratiques
+                    </option>
+
+                    <option value="Exercices guidés">
+                        Exercices guidés
+                    </option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="preference-note">
+            <i class="fas fa-lightbulb"></i>
+
+            <p>
+                Ces préférences permettront à SENKU de mieux
+                adapter ses explications à ton apprentissage.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- SÉCURITÉ DU COMPTE -->
+
+    <section class="profile-section security-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>
+                    <i class="fas fa-shield-halved"></i>
+                    Sécurité du compte
+                </h2>
+
+                <p>Quelques informations sur ton compte.</p>
+            </div>
+
+        </div>
+
+        <div class="security-card">
+
+            <div class="security-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+
+            <div>
+                <h3>Mot de passe</h3>
+                <p>
+                    Ton mot de passe est protégé.
+                    Sa modification sera disponible dans les paramètres.
+                </p>
+            </div>
+
+            <i class="fas fa-check-circle security-check"></i>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="page-footer">
+        <p>
+            © 2026 EDUSIRA — Apprendre autrement avec SENKU.
+        </p>
+    </footer>
+
+</main>
+
+</body> </html>
