@@ -1,410 +1,666 @@
-
 <!DOCTYPE html>
+
 <html lang="fr">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>EDUSIRA | Mes cours</title>
+<title>EDUSIRA | Mes cours</title>
 
-    <link rel="stylesheet" href="mes-cours-eleve.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="mes-cours-eleve.css">
+
+<link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 </head>
 
 <body>
 
-    <div class="dashboard-container">
+<div class="dashboard-container">
 
-        <!-- BARRE LATÉRALE -->
-        <aside class="sidebar" id="sidebar">
+<!-- =====================================
+     BARRE LATÉRALE
+====================================== -->
 
-            <div class="logo">
-                <h2>EDUSIRA</h2>
-                <span>Espace élève</span>
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-book-open"></i>
+        </div>
+
+        <div>
+            <h2>EDUSIRA</h2>
+            <span>Espace élève</span>
+        </div>
+
+    </div>
+
+    <!-- PROFIL ÉLÈVE -->
+
+    <div class="student-sidebar-profile">
+
+        <div class="student-avatar">
+            <i class="fa-solid fa-user-graduate"></i>
+        </div>
+
+        <div class="student-info">
+            <h3>Élève</h3>
+            <span>En ligne</span>
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <nav class="sidebar-menu">
+
+        <a href="dashboard-eleve.html">
+            <i class="fas fa-house"></i>
+            <span>Accueil</span>
+        </a>
+
+        <a href="mes-cours-eleve.html" class="active">
+            <i class="fas fa-book-open"></i>
+            <span>Mes cours</span>
+        </a>
+
+        <a href="senku.html">
+            <i class="fas fa-robot"></i>
+            <span>Résumés IA / SENKU</span>
+        </a>
+
+        <a href="mes-quiz-eleve.html">
+            <i class="fas fa-circle-question"></i>
+            <span>Mes quiz</span>
+        </a>
+
+        <a href="resultats-eleve.html">
+            <i class="fas fa-chart-line"></i>
+            <span>Mes résultats</span>
+        </a>
+
+        <a href="profil-eleve.html">
+            <i class="fas fa-user"></i>
+            <span>Mon profil</span>
+        </a>
+
+    </nav>
+
+    <!-- BAS DE SIDEBAR -->
+
+    <div class="sidebar-bottom">
+
+        <a href="#">
+            <i class="fas fa-gear"></i>
+            <span>Paramètres</span>
+        </a>
+
+        <a href="connexion.html">
+            <i class="fas fa-right-from-bracket"></i>
+            <span>Déconnexion</span>
+        </a>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================
+     CONTENU PRINCIPAL
+====================================== -->
+
+<main class="main-content">
+
+    <!-- NAVIGATION RETOUR / ACCUEIL -->
+
+    <div class="back-navigation">
+
+        <button id="backButton" type="button">
+            <i class="fas fa-arrow-left"></i>
+            Retour
+        </button>
+
+        <a href="dashboard-eleve.html" class="home-link">
+            <i class="fas fa-house"></i>
+            Accueil
+        </a>
+
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <button class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Ouvrir le menu">
+
+            <i class="fas fa-bars"></i>
+
+        </button>
+
+        <div class="page-title">
+
+            <h1>Mes cours</h1>
+
+            <p>
+                Retrouve tes cours et progresse à ton rythme.
+            </p>
+
+        </div>
+
+        <div class="topbar-right">
+
+            <button class="notification-btn"
+                type="button"
+                aria-label="Notifications">
+
+                <i class="fas fa-bell"></i>
+
+                <span class="notification-dot"></span>
+
+            </button>
+
+            <div class="student-profile">
+
+                <div class="profile-avatar">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+
+                <div class="profile-info">
+
+                    <h4>Élève</h4>
+
+                    <span>Mon espace</span>
+
+                </div>
+
             </div>
 
-            <nav class="sidebar-menu">
+        </div>
 
-                <a href="dashboard-eleve.html">
-                    <i class="fas fa-house"></i>
-                    <span>Accueil</span>
-                </a>
+    </header>
 
-                <a href="mes-cours-eleve.html" class="active">
-                    <i class="fas fa-book-open"></i>
-                    <span>Mes cours</span>
-                </a>
 
-                <a href="senku.html">
-                    <i class="fas fa-robot"></i>
-                    <span>Mon assistant SENKU</span>
-                </a>
+    <!-- SECTION COURS -->
 
-                <a href="mes-quiz-eleve.html">
-                    <i class="fas fa-circle-question"></i>
-                    <span>Mes quiz</span>
-                </a>
+    <section class="courses-section">
 
-                <a href="resultats-eleve.html">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Mes résultats</span>
-                </a>
+        <!-- BIENVENUE -->
 
-                <a href="profil-eleve.html">
-                    <i class="fas fa-user"></i>
-                    <span>Mon profil</span>
-                </a>
+        <div class="courses-welcome">
 
-            </nav>
+            <div class="welcome-content">
 
-            <div class="sidebar-bottom">
-                <a href="#">
-                    <i class="fas fa-gear"></i>
-                    <span>Paramètres</span>
-                </a>
+                <span class="welcome-label">
+                    <i class="fas fa-graduation-cap"></i>
+                    MON ESPACE D'APPRENTISSAGE
+                </span>
+
+                <h2>
+                    Prêt à apprendre quelque chose de nouveau ?
+                </h2>
+
+                <p>
+                    Retrouve tes matières, découvre tes leçons
+                    et avance à ton propre rythme avec EDUSIRA.
+                </p>
+
             </div>
 
-        </aside>
+            <div class="welcome-illustration">
+                <i class="fas fa-book-open"></i>
+            </div>
+
+        </div>
 
 
-        <!-- CONTENU PRINCIPAL -->
-        <main class="main-content">
+        <!-- RECHERCHE ET FILTRES -->
 
-            <!-- HEADER -->
-            <header class="topbar">
+        <div class="courses-tools">
 
-                <button class="menu-toggle" id="menuToggle">
-                    <i class="fas fa-bars"></i>
+            <div class="search-box">
+
+                <i class="fas fa-search"></i>
+
+                <input
+                    type="text"
+                    id="searchCourse"
+                    placeholder="Rechercher une matière ou un cours..."
+                    aria-label="Rechercher une matière">
+
+            </div>
+
+            <div class="courses-filter">
+
+                <button class="filter-btn active"
+                    data-filter="all"
+                    type="button">
+                    Toutes les matières
                 </button>
 
-                <div class="page-title">
-                    <h1>Mes cours</h1>
-                    <p>Retrouve tes cours et progresse à ton rythme.</p>
+                <button class="filter-btn"
+                    data-filter="available"
+                    type="button">
+                    Cours disponibles
+                </button>
+
+                <button class="filter-btn"
+                    data-filter="new"
+                    type="button">
+                    Nouveautés
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MATIÈRES -->
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Mes matières</h2>
+
+                <p>
+                    Choisis une matière pour découvrir tes leçons.
+                </p>
+            </div>
+
+            <span class="subjects-count" id="subjectsCount">
+                06 matières
+            </span>
+
+        </div>
+
+
+        <!-- GRILLE DES MATIÈRES -->
+
+        <div class="subjects-grid" id="subjectsGrid">
+
+            <button class="subject-card"
+                type="button"
+                data-matiere="Mathématiques"
+                data-disponible="true"
+                data-nouveau="true">
+
+                <span class="subject-badge">Nouveau</span>
+
+                <div class="subject-icon">
+                    <i class="fas fa-calculator"></i>
                 </div>
 
-                <div class="topbar-right">
+                <h3>Mathématiques</h3>
 
-                    <button class="notification-btn">
-                        <i class="fas fa-bell"></i>
-                        <span class="notification-dot"></span>
-                    </button>
+                <p>
+                    Développe tes compétences en calcul,
+                    en géométrie et en résolution de problèmes.
+                </p>
 
-                    <div class="student-profile">
+                <span class="discover-link">
+                    Découvrir
+                    <i class="fas fa-arrow-right"></i>
+                </span>
 
-                        <div class="profile-avatar">
-                            <i class="fas fa-user"></i>
-                        </div>
+            </button>
 
-                        <div class="profile-info">
-                            <h4>Mon espace</h4>
-                            <span>Élève</span>
-                        </div>
 
-                    </div>
+            <button class="subject-card"
+                type="button"
+                data-matiere="Français"
+                data-disponible="true"
+                data-nouveau="true">
 
-                </div>
+                <span class="subject-badge">Nouveau</span>
 
-            </header>
-
-
-            <!-- SECTION COURS -->
-            <section class="courses-section">
-
-                <!-- BIENVENUE -->
-                <div class="courses-welcome">
-
-                    <div class="welcome-content">
-
-                        <span class="welcome-label">
-                            <i class="fas fa-graduation-cap"></i>
-                            MON ESPACE D'APPRENTISSAGE
-                        </span>
-
-                        <h2>Prêt à apprendre quelque chose de nouveau ?</h2>
-
-                        <p>
-                            Retrouve tes matières, découvre tes leçons
-                            et avance à ton propre rythme avec EDUSIRA.
-                        </p>
-
-                    </div>
-
-                    <div class="welcome-illustration">
-                        <i class="fas fa-book-open"></i>
-                    </div>
-
-                </div>
-
-
-                <!-- RECHERCHE ET FILTRES -->
-                <div class="courses-tools">
-
-                    <div class="search-box">
-                        <i class="fas fa-search"></i>
-
-                        <input
-                            type="text"
-                            id="searchCourse"
-                            placeholder="Rechercher une matière ou un cours..."
-                        >
-                    </div>
-
-                    <div class="courses-filter">
-
-                        <button class="filter-btn active" data-filter="all">
-                            Toutes les matières
-                        </button>
-
-                        <button class="filter-btn" data-filter="available">
-                            Cours disponibles
-                        </button>
-
-                        <button class="filter-btn" data-filter="new">
-                            Nouveautés
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- TITRE DES MATIÈRES -->
-                <div class="section-heading">
-
-                    <div>
-                        <h2>Mes matières</h2>
-                        <p>Choisis une matière pour découvrir tes leçons.</p>
-                    </div>
-
-                    <span class="subjects-count" id="subjectsCount">
-                        06 matières
-                    </span>
-
-                </div>
-
-
-                <!-- GRILLE DES MATIÈRES -->
-                <div class="subjects-grid" id="subjectsGrid">
-
-                    <!-- MATHÉMATIQUES -->
-                    <button class="subject-card"
-                        type="button"
-                        data-matiere="Mathématiques"
-                        data-disponible="true"
-                        data-nouveau="true">
-
-                        <span class="subject-badge">Nouveau</span>
-
-                        <div class="subject-icon">
-                            <i class="fas fa-calculator"></i>
-                        </div>
-
-                        <h3>Mathématiques</h3>
-
-                        <p>
-                            Développe tes compétences en calcul,
-                            en géométrie et en résolution de problèmes.
-                        </p>
-
-                        <span class="discover-link">
-                            Découvrir <i class="fas fa-arrow-right"></i>
-                        </span>
-
-                    </button>
-
-
-                    <!-- FRANÇAIS -->
-                    <button class="subject-card"
-                        type="button"
-                        data-matiere="Français"
-                        data-disponible="true"
-                        data-nouveau="true">
-
-                        <span class="subject-badge">Nouveau</span>
-
-                        <div class="subject-icon">
-                            <i class="fas fa-book-open"></i>
-                        </div>
-
-                        <h3>Français</h3>
-
-                        <p>
-                            Améliore ta lecture, ton expression écrite
-                            et ta maîtrise de la langue française.
-                        </p>
-
-                        <span class="discover-link">
-                            Découvrir <i class="fas fa-arrow-right"></i>
-                        </span>
-
-                    </button>
-
-
-                    <!-- SCIENCES -->
-                    <button class="subject-card"
-                        type="button"
-                        data-matiere="Sciences"
-                        data-disponible="true"
-                        data-nouveau="false">
-
-                        <div class="subject-icon">
-                            <i class="fas fa-flask"></i>
-                        </div>
-
-                        <h3>Sciences</h3>
-
-                        <p>
-                            Explore la nature, le corps humain
-                            et les phénomènes scientifiques.
-                        </p>
-
-                        <span class="discover-link">
-                            Découvrir <i class="fas fa-arrow-right"></i>
-                        </span>
-
-                    </button>
-
-
-                    <!-- HISTOIRE-GÉOGRAPHIE -->
-                    <button class="subject-card"
-                        type="button"
-                        data-matiere="Histoire-Géographie"
-                        data-disponible="true"
-                        data-nouveau="false">
-
-                        <div class="subject-icon">
-                            <i class="fas fa-globe-africa"></i>
-                        </div>
-
-                        <h3>Histoire-Géographie</h3>
-
-                        <p>
-                            Découvre l'histoire de ton pays
-                            et le monde qui t'entoure.
-                        </p>
-
-                        <span class="discover-link">
-                            Découvrir <i class="fas fa-arrow-right"></i>
-                        </span>
-
-                    </button>
-
-
-                    <!-- ANGLAIS -->
-                    <button class="subject-card"
-                        type="button"
-                        data-matiere="Anglais"
-                        data-disponible="true"
-                        data-nouveau="false">
-
-                        <div class="subject-icon">
-                            <i class="fas fa-language"></i>
-                        </div>
-
-                        <h3>Anglais</h3>
-
-                        <p>
-                            Apprends à comprendre et à communiquer
-                            en anglais.
-                        </p>
-
-                        <span class="discover-link">
-                            Découvrir <i class="fas fa-arrow-right"></i>
-                        </span>
-
-                    </button>
-
-
-                    <!-- ÉDUCATION CIVIQUE -->
-                    <button class="subject-card"
-                        type="button"
-                        data-matiere="Éducation civique"
-                        data-disponible="true"
-                        data-nouveau="false">
-
-                        <div class="subject-icon">
-                            <i class="fas fa-handshake"></i>
-                        </div>
-
-                        <h3>Éducation civique</h3>
-
-                        <p>
-                            Apprends les valeurs du respect,
-                            de la citoyenneté et du vivre-ensemble.
-                        </p>
-
-                        <span class="discover-link">
-                            Découvrir <i class="fas fa-arrow-right"></i>
-                        </span>
-
-                    </button>
-
-                </div>
-
-
-                <!-- MESSAGE SI AUCUNE MATIÈRE -->
-                <div class="empty-state" id="emptyState" style="display: none;">
-
+                <div class="subject-icon">
                     <i class="fas fa-book-open"></i>
+                </div>
 
-                    <h3>Aucune matière trouvée</h3>
+                <h3>Français</h3>
+
+                <p>
+                    Améliore ta lecture, ton expression écrite
+                    et ta maîtrise de la langue française.
+                </p>
+
+                <span class="discover-link">
+                    Découvrir
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+            </button>
+
+
+            <button class="subject-card"
+                type="button"
+                data-matiere="Sciences"
+                data-disponible="true"
+                data-nouveau="false">
+
+                <div class="subject-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+
+                <h3>Sciences</h3>
+
+                <p>
+                    Explore la nature, le corps humain
+                    et les phénomènes scientifiques.
+                </p>
+
+                <span class="discover-link">
+                    Découvrir
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+            </button>
+
+
+            <button class="subject-card"
+                type="button"
+                data-matiere="Histoire-Géographie"
+                data-disponible="true"
+                data-nouveau="false">
+
+                <div class="subject-icon">
+                    <i class="fas fa-globe-africa"></i>
+                </div>
+
+                <h3>Histoire-Géographie</h3>
+
+                <p>
+                    Découvre l'histoire de ton pays
+                    et le monde qui t'entoure.
+                </p>
+
+                <span class="discover-link">
+                    Découvrir
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+            </button>
+
+
+            <button class="subject-card"
+                type="button"
+                data-matiere="Anglais"
+                data-disponible="true"
+                data-nouveau="false">
+
+                <div class="subject-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+
+                <h3>Anglais</h3>
+
+                <p>
+                    Apprends à comprendre et à communiquer
+                    en anglais.
+                </p>
+
+                <span class="discover-link">
+                    Découvrir
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+            </button>
+
+
+            <button class="subject-card"
+                type="button"
+                data-matiere="Éducation civique"
+                data-disponible="true"
+                data-nouveau="false">
+
+                <div class="subject-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+
+                <h3>Éducation civique</h3>
+
+                <p>
+                    Apprends les valeurs du respect,
+                    de la citoyenneté et du vivre-ensemble.
+                </p>
+
+                <span class="discover-link">
+                    Découvrir
+                    <i class="fas fa-arrow-right"></i>
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- SECTION DES CHAPITRES -->
+
+        <section class="chapters-section"
+            id="chaptersSection"
+            style="display: none;">
+
+            <div class="chapters-header">
+
+                <button id="backToSubjects" type="button">
+                    <i class="fas fa-arrow-left"></i>
+                    Retour aux matières
+                </button>
+
+                <div>
+
+                    <h2 id="selectedSubject">Mathématiques</h2>
 
                     <p>
-                        Essaie avec un autre mot-clé ou vérifie
-                        tes matières disponibles.
+                        Choisis un chapitre pour découvrir ses leçons.
                     </p>
 
                 </div>
 
+            </div>
 
-                <!-- DERNIERS COURS AJOUTÉS -->
-                <div class="recent-courses">
+            <div class="chapters-grid" id="chaptersGrid">
+                <!-- Chapitres générés en JavaScript -->
+            </div>
 
-                    <div class="section-heading">
+        </section>
 
-                        <div>
-                            <h2>Derniers cours ajoutés</h2>
 
-                            <p>
-                                Découvre les nouvelles leçons publiées
-                                par tes enseignants.
-                            </p>
-                        </div>
+        <!-- SECTION DES LEÇONS -->
 
-                        <span class="new-badge">
-                            <i class="fas fa-star"></i>
-                            Nouveautés
-                        </span>
+        <section class="lessons-section"
+            id="lessonsSection"
+            style="display: none;">
 
-                    </div>
+            <div class="lessons-header">
 
-                    <div id="recentCoursesContainer">
+                <button id="backToChapters" type="button">
+                    <i class="fas fa-arrow-left"></i>
+                    Retour aux chapitres
+                </button>
 
-                        <div class="recent-empty">
+                <div>
 
-                            <i class="fas fa-folder-open"></i>
+                    <span class="lesson-subject"
+                        id="lessonSubject">
+                        Mathématiques
+                    </span>
 
-                            <h3>Aucun nouveau cours pour le moment</h3>
+                    <h2 id="selectedChapter">Les fractions</h2>
 
-                            <p>
-                                Les nouveaux cours publiés par tes enseignants
-                                apparaîtront ici.
-                            </p>
-
-                        </div>
-
-                    </div>
+                    <p>
+                        Découvre les leçons de ce chapitre
+                        et progresse à ton rythme.
+                    </p>
 
                 </div>
 
-            </section>
+            </div>
 
-        </main>
+            <div class="lessons-grid" id="lessonsGrid">
+                <!-- Leçons générées en JavaScript -->
+            </div>
 
-    </div>
+        </section>
 
-    <script src="mes-cours-eleve.js"></script>
+
+        <!-- CONSULTATION D'UNE LEÇON -->
+
+        <section class="lesson-viewer-section"
+            id="lessonViewerSection"
+            style="display: none;">
+
+            <div class="viewer-header">
+
+                <button id="backToLessons" type="button">
+                    <i class="fas fa-arrow-left"></i>
+                    Retour aux leçons
+                </button>
+
+                <!-- CORRECTION : viewer-info -->
+
+                <div class="viewer-info">
+
+                    <span id="viewerSubject">
+                        Mathématiques
+                    </span>
+
+                    <h2 id="viewerLessonTitle">
+                        Titre de la leçon
+                    </h2>
+
+                    <p id="viewerChapter">
+                        Chapitre
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="viewer-actions">
+
+                <button id="downloadLesson" type="button">
+                    <i class="fas fa-download"></i>
+                    Télécharger le cours
+                </button>
+
+                <button id="askSenku" type="button">
+                    <i class="fas fa-robot"></i>
+                    Demander à SENKU
+                </button>
+
+            </div>
+
+
+            <!-- LECTEUR PDF -->
+
+            <div class="pdf-viewer">
+
+                <div class="pdf-viewer-header">
+
+                    <i class="fas fa-file-pdf"></i>
+
+                    <span>Support de cours</span>
+
+                </div>
+
+                <div class="pdf-placeholder" id="pdfPlaceholder">
+
+                    <i class="fas fa-file-pdf"></i>
+
+                    <h3>Ton cours apparaîtra ici</h3>
+
+                    <p>
+                        Le document PDF sera disponible lorsqu'un enseignant
+                        aura publié cette leçon.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MESSAGE VIDE -->
+
+        <div class="empty-state"
+            id="emptyState"
+            style="display: none;">
+
+            <i class="fas fa-book-open"></i>
+
+            <h3>Aucune matière trouvée</h3>
+
+            <p>
+                Essaie avec un autre mot-clé ou vérifie
+                tes matières disponibles.
+            </p>
+
+        </div>
+
+
+        <!-- DERNIERS COURS AJOUTÉS -->
+
+        <div class="recent-courses">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Derniers cours ajoutés</h2>
+
+                    <p>
+                        Découvre les nouvelles leçons publiées
+                        par tes enseignants.
+                    </p>
+
+                </div>
+
+                <span class="new-badge">
+                    <i class="fas fa-star"></i>
+                    Nouveautés
+                </span>
+
+            </div>
+
+            <div id="recentCoursesContainer">
+
+                <div class="recent-empty">
+
+                    <i class="fas fa-folder-open"></i>
+
+                    <h3>
+                        Aucun nouveau cours pour le moment
+                    </h3>
+
+                    <p>
+                        Les nouveaux cours publiés par tes enseignants
+                        apparaîtront ici.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script src="mes-cours-eleve.js"></script>
 
 </body>
 </html>
